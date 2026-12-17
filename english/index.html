@@ -20,7 +20,7 @@ window.__withSC = function (url) {
 (function () {
   var link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = window.__withSC('css/style.css?v=8');
+  link.href = window.__withSC('css/style.css?v=10');
   document.head.appendChild(link);
 })();
 </script>
@@ -70,7 +70,7 @@ window.__withSC = function (url) {
     </header>
 
     <div class="stage is-audio" id="stage">
-      <video id="video" class="stage-video" playsinline webkit-playsinline preload="metadata"></video>
+      <video id="video" class="stage-video" playsinline webkit-playsinline preload="metadata" referrerpolicy="no-referrer"></video>
       <div class="media-loader" id="mediaLoader" role="status" aria-live="polite" hidden>
         <span class="loader-orbit" aria-hidden="true"></span>
         <span class="loader-kicker">课本影像</span>
@@ -130,9 +130,15 @@ window.__withSC = function (url) {
     <div class="catalog-panel">
       <div class="catalog-head">
         <h3>目录 <em id="catCount">0</em></h3>
-        <button type="button" class="close-btn" id="closeCatalog" aria-label="关闭目录">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        </button>
+        <div class="catalog-head-actions">
+          <div class="view-toggle" id="viewToggle" role="group" aria-label="目录展示方式">
+            <button type="button" data-view="list" aria-pressed="true">列表</button>
+            <button type="button" data-view="card" aria-pressed="false">卡片</button>
+          </div>
+          <button type="button" class="close-btn" id="closeCatalog" aria-label="关闭目录">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
       </div>
       <div class="catalog-search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -146,7 +152,7 @@ window.__withSC = function (url) {
 </div>
 <script>
 (function () {
-  var files = ['../shared/offline-policy.js?v=2', '../shared/offline-media.js?v=2', 'js/platform.js', 'js/catalog.js?v=2', 'js/progress.js?v=7', 'js/app.js?v=15'];
+  var files = ['../shared/offline-policy.js?v=2', '../shared/offline-media.js?v=2', 'js/platform.js', 'js/catalog.js?v=4', 'js/progress.js?v=7', 'js/app.js?v=18'];
   function load(index) {
     if (index >= files.length) return;
     var script = document.createElement('script');

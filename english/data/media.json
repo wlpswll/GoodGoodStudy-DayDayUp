@@ -1,7 +1,7 @@
 {
   "version": 1,
   "title": "一年级上册英语跟读",
-  "generatedAt": "2026-11-04 16:21:40",
+  "generatedAt": "2026-12-17 17:28:38",
   "items": [
     {
       "id": "一上英语课本跟读mp3/P8 Extend.mp4",
@@ -9,7 +9,8 @@
       "kind": "video",
       "ext": "mp4",
       "folder": "一上英语课本跟读mp3",
-      "src": "一上英语课本跟读mp3/P8 Extend.mp4"
+      "src": "一上英语课本跟读mp3/P8 Extend.mp4",
+      "cover": "一上英语课本跟读mp3/P8 Extend.cover.jpg"
     },
     {
       "id": "一上英语课本跟读视频/U1跟读.mp4",
@@ -17,7 +18,8 @@
       "kind": "video",
       "ext": "mp4",
       "folder": "一上英语课本跟读视频",
-      "src": "一上英语课本跟读视频/U1跟读.mp4"
+      "src": "一上英语课本跟读视频/U1跟读.mp4",
+      "cover": "一上英语课本跟读视频/U1跟读.cover.jpg"
     },
     {
       "id": "一上英语课本跟读视频/U2跟读.mp4",
@@ -25,7 +27,8 @@
       "kind": "video",
       "ext": "mp4",
       "folder": "一上英语课本跟读视频",
-      "src": "一上英语课本跟读视频/U2跟读.mp4"
+      "src": "一上英语课本跟读视频/U2跟读.mp4",
+      "cover": "一上英语课本跟读视频/U2跟读.cover.jpg"
     },
     {
       "id": "一上英语课本跟读视频/U3跟读.mp4",
@@ -33,7 +36,8 @@
       "kind": "video",
       "ext": "mp4",
       "folder": "一上英语课本跟读视频",
-      "src": "一上英语课本跟读视频/U3跟读.mp4"
+      "src": "一上英语课本跟读视频/U3跟读.mp4",
+      "cover": "一上英语课本跟读视频/U3跟读.cover.jpg"
     },
     {
       "id": "一上英语课本跟读视频/U4跟读.mp4",
@@ -41,7 +45,8 @@
       "kind": "video",
       "ext": "mp4",
       "folder": "一上英语课本跟读视频",
-      "src": "一上英语课本跟读视频/U4跟读.mp4"
+      "src": "一上英语课本跟读视频/U4跟读.mp4",
+      "cover": "一上英语课本跟读视频/U4跟读.cover.jpg"
     },
     {
       "id": "一上英语课本跟读视频/U5跟读.mp4",
@@ -49,7 +54,8 @@
       "kind": "video",
       "ext": "mp4",
       "folder": "一上英语课本跟读视频",
-      "src": "一上英语课本跟读视频/U5跟读.mp4"
+      "src": "一上英语课本跟读视频/U5跟读.mp4",
+      "cover": "一上英语课本跟读视频/U5跟读.cover.jpg"
     },
     {
       "id": "一上英语课本跟读视频/U6跟读.mp4",
@@ -57,7 +63,668 @@
       "kind": "video",
       "ext": "mp4",
       "folder": "一上英语课本跟读视频",
-      "src": "一上英语课本跟读视频/U6跟读.mp4"
+      "src": "一上英语课本跟读视频/U6跟读.mp4",
+      "cover": "一上英语课本跟读视频/U6跟读.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第01集.mp4",
+      "title": "第01集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dca2eaae7356924d0c5f5983ed871e65fb8d86e4c86aa2704dfb6fe0bed55247bd7ca7ce4aeed77840f87a1e651e45bb4519e36ef5840738da08f586720b0707f543f23c4fde2484483453e77d3584a852e65d31c117035345253784dd208679602416c9e1c8ee0c58.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第01集.mp4",
+      "duration": 636,
+      "cover": "小学英语一年级上册口语/第01集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第02集.mp4",
+      "title": "第02集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dc3232194ba22076c0aaf998b14344482a3edc35a37fef8d964ae51832f018256572b124a3999641ea54899abfefd359df9819906d0d1f995ea7842b0463edcb6601fdce7a591beeef64517cfeb4e436e71362fe5944ba3b69bd2b2481c7e736d92f0fe892010c6066.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第02集.mp4",
+      "duration": 595,
+      "cover": "小学英语一年级上册口语/第02集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第03集.mp4",
+      "title": "第03集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dcbc1a9f0067ffd05a45a5d289f9227d528319e3c53f8fdae620904522e0bedd7b0ad26bd4559346525579d9718583bb622dbf3a10633b7233b25f918c8328e8f057527f2c5ca774e0a7d519b3054951882b39d0000ec4ad74ea9236a7cbf47899fb49cec4c3d00097.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第03集.mp4",
+      "duration": 607,
+      "cover": "小学英语一年级上册口语/第03集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第04集.mp4",
+      "title": "第04集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dc801e35e352bf1fa60ba73d0771ef97c2350f99e84f50b749eea910e49d167350c12f1e9aceb2b17f64aa966e62903eb40c9ca495a7f70c3992482d7ece8f4e554f1624a2571aeef896d4c80ba7d25c17fa5062668cfb22633934672e70b2a0a2386e5b0589696eeb.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第04集.mp4",
+      "duration": 589,
+      "cover": "小学英语一年级上册口语/第04集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第05集.mp4",
+      "title": "第05集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dcbcd5e8c8b871bf92f4b7eec92d88ef27f1f884915edbba1777f49fa1c9d7077bd19b900f0fce53b50ce8a440c49db290fdb5a167bdc61bb951d73b54703a847456890992f5fc437ca549e1ebc88ae2887c700c6484bd166332ffda0e7334e21470277f6060194957.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第05集.mp4",
+      "duration": 585,
+      "cover": "小学英语一年级上册口语/第05集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第06集.mp4",
+      "title": "第06集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dc69638e85ae303db6749c436c0cf3f23886897764bff7826f3b725670355effebd2a84fa7dece678c2ec0fbeed7b2e61b3c03780e28d6ab09739f1e47013e243fa6b5c7bad9bb599cb582e2256dd5d1ce4f5b3090499a1bcf798dcc277994fa1ed90205e22cb30fa1.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第06集.mp4",
+      "duration": 638,
+      "cover": "小学英语一年级上册口语/第06集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第07集.mp4",
+      "title": "第07集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dc5ad46d2cbaa2f6715e4e39c59c99285ccd95ef4b4b943812ea8a67ce9ea8d789f59caf48596a1680336ab0e4ecdf9d56c68048c094d8eabb51c295ac8a7f423f420f53fe0c66d129be00334a62d629938ff219806541985a436e8690f4838fd76a0a92cd9d2f2588.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第07集.mp4",
+      "duration": 600,
+      "cover": "小学英语一年级上册口语/第07集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第08集.mp4",
+      "title": "第08集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dc258d6dffc8c9bb18b38576ba62b9e495a8f7c3757d7644f8893c68292d345b50e2bc95b9a771214f394703165efbc762957928adc817ada0647139dc3c6588572262e3367fb89d5fb096f8b54de144386d9edcacd362c35bd323a0a2154417508f65b3780535df7e.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第08集.mp4",
+      "duration": 597,
+      "cover": "小学英语一年级上册口语/第08集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第09集.mp4",
+      "title": "第09集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dcae1724ad1e278c16404baecbeba2c03818a86a6bf3637325c6d2f6384ed368a5891d625bac84e41c354155048b6ae7d459b3420af83536940660dff8f0d9913d3be10a68e482479f12db46d25d7f5ab6891e9cf0408463708a07d84c5fe55b8f30604e6c0e36a1cc.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第09集.mp4",
+      "duration": 571,
+      "cover": "小学英语一年级上册口语/第09集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第10集.mp4",
+      "title": "第10集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dc8232452a98017965f9ad1938aa6376e1bb55e5a1b240afdb3d37e628b23119c9fb6546a8452c1fb7bc909c0c4cb4fb97cc33c0583f396af03b6e90462de2737ecb28bac2a781c9af98cc71edb124a73f3fbc022df81ae9f78b3d2226015efaaa67946ca814a6714a.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第10集.mp4",
+      "duration": 594,
+      "cover": "小学英语一年级上册口语/第10集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第11集.mp4",
+      "title": "第11集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dc1b4de7070fdd8a11918bc7a3481b0131d1a4071a23253e733d2f83613213428cb1f97fd9d52717931af66265049757363ee029e5f90f9717eaea74740718d3bf452948345ebff6b9c6789bf35155060aff0a1d8eaa2df38b649772240c303790df1fdf5007b2693b.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第11集.mp4",
+      "duration": 623,
+      "cover": "小学英语一年级上册口语/第11集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第12集.mp4",
+      "title": "第12集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dc5fc32fbf456829ca1f5322dc44271d802222419edbdead5d350d777054f6a3318d22f260f53bcf0b937e012ca8f52a6cd932c9afd9a5f458c0f45550f0179988349170e29a547d7100781754cf2450cca90f634d7732a5ae384216021baf7d50d97052d32d6f13d0.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第12集.mp4",
+      "duration": 578,
+      "cover": "小学英语一年级上册口语/第12集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第13集.mp4",
+      "title": "第13集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dcdd2713d4d4a67104895578a17a0a65daee207a72d04717b0d65aa1710943009d4ece2e9b6a91dcf40ca6a74ccaa1d040312ca4a55c347cc8a3599f1c545878b922f4f7bc7ba3f43556d76d42f68a76bdd28f46867932c187f59504ac9142c574e8ceb050d8dc3263.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第13集.mp4",
+      "duration": 590,
+      "cover": "小学英语一年级上册口语/第13集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第14集.mp4",
+      "title": "第14集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dc580a705a01cff3df7d3c01150348a1bb686358349b37aa2dfc5f4e8ad1f67459706e6e5b6e4eff65ac912a5b103c2d536546bf3a383791342f0454deb13847a7797b4400918cd7a761e25f7a088899ce50ecebb4a6e7f5f17841829a8d4b2cdf7afdf46e5a497fea.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第14集.mp4",
+      "duration": 596,
+      "cover": "小学英语一年级上册口语/第14集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第15集.mp4",
+      "title": "第15集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dcf4746ad1481c36ee5e9f1eeaf45fcc3e8f4a28bafd738bceb51ba3176c2ff170a298b125ce7c925175db4e1b13b9b4bf35b3bff6713558c64a926bfe80c875c38cecd70de4739be6ac571b31e1484f5b5d4d8e96a3c5e5d69da0d6180c4f00718d52020ee3233978.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第15集.mp4",
+      "duration": 655,
+      "cover": "小学英语一年级上册口语/第15集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第16集.mp4",
+      "title": "第16集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dc6d5088ab1218f51e58c65097230f65520a0630897a9eac501c54778b357e9008e4f4e6dfdf4a04830e5cc770808cf498fe7a5ba694925f74aa05b7071335a0b9113cbff4e84117995cd72384a8ee4b9d87f4a6dcfc310e56fa06bbcc5b6524fa98d4655e5d5b50a5.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第16集.mp4",
+      "duration": 640,
+      "cover": "小学英语一年级上册口语/第16集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第17集.mp4",
+      "title": "第17集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dc5c1d43234ef627db6a9809ce37fb9a93b621662b18d3d627acc034c7e8dd15ab11027ab6e9759768a13de0ac8d293ef6479e4768feab2311bbb754633d6ccfba15b290135be8758dcd2f17520b91770ebfc10204099d3c06a15135533c38009267b230a1f91536c7.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第17集.mp4",
+      "duration": 600,
+      "cover": "小学英语一年级上册口语/第17集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第18集.mp4",
+      "title": "第18集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dcc24020040de30e54a3199119bee1948f6d2ddb17383164e62f99995f94b47ca772ca0bf664cdfe89f7b9ad1cf427ffe3c02389066c8c537f9d350d746d217a8048ac223180b18afc536e867872cd72e538151c8e4da2e948c439648f66721b60f409b242c490d21b.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第18集.mp4",
+      "duration": 647,
+      "cover": "小学英语一年级上册口语/第18集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第19集.mp4",
+      "title": "第19集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dcba0c85ad978be160dcc225dce0396819aefe3666a27640fa1707a21471debdb28696cd724340f49be914b5f4ffc8cce0ca1e0146d389db3932f0432b083cdd9cb343417dce87b09d69e4498df1e76d7f19f83e8e5ce4d19a3adc583e40fd819f9c10843881db0840.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第19集.mp4",
+      "duration": 581,
+      "cover": "小学英语一年级上册口语/第19集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第20集.mp4",
+      "title": "第20集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dc07cbb4011b5e7401266499970940796ced4e7a20a02f9bd5df0e289d958ae930635b93baa9ac78d45290040bf46fb4e9bccf3c7a362ffff44252c878b6ddc50254230d9e190507094a0525d908702c4e23ffa439d3776da9b3086e70c896f416269ed593b84ecaa1.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第20集.mp4",
+      "duration": 624,
+      "cover": "小学英语一年级上册口语/第20集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第21集.mp4",
+      "title": "第21集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dc0cf246d4fe5c918a3d986e1096df52a63d10af4d322f2fceb5a81997ace4004efa1bb65e063130de90f76c36d1d9ed3c6d5bd9ffabd9e4850eaffcf074104c2add7dd36d114c8773307f4c9b66239f0c00f00ab2262406cb231a453ebe9cb9d3a6d9d86fdbc66b67.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第21集.mp4",
+      "duration": 642,
+      "cover": "小学英语一年级上册口语/第21集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第22集.mp4",
+      "title": "第22集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dc315db5f16da1c305676479aba15577bfe239e37f51d399ff2402488079288ea8476a308e4ac994bdec244f884466e16693a151f212c99f81bf41363af02a0dbb5f277226be06d51e63c872aa1f44b240c997f33d4b5fe6b74df9c67be070eed4e320c555939bf403.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第22集.mp4",
+      "duration": 590,
+      "cover": "小学英语一年级上册口语/第22集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第23集.mp4",
+      "title": "第23集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dcc24020040de30e54f0fee264f1175ea9e31c9b6596aa059357ec845e51630acd681d64030c47e8295a99a24f780a85a10056740d7ee0aa1e842079c91ee4ecb530eefc0cdb062ac58ea5f3bef1ee1c986d7fa643c3ec737a5792651b659e7add18998648be2b44f2.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第23集.mp4",
+      "duration": 591,
+      "cover": "小学英语一年级上册口语/第23集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第24集.mp4",
+      "title": "第24集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dce089c851e0559b3a46b4c402a70b45e062204f83be8ef36750a3c7322bb3888e6309e15960507dc4ca5d47be61d50cb3db6910dc0860746a3efdd1d800bd908a07c534069a599f3990603e255b88258a5ef2befb7b0659e48d497c23853dfe02a143bbb45d5c0be4.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第24集.mp4",
+      "duration": 587,
+      "cover": "小学英语一年级上册口语/第24集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第25集.mp4",
+      "title": "第25集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dc5834fccb60e1604dd89f6ec247cfc26934aed933d14b78b16c75e795275e57b5feca913cfd438d06e9e587b46020c69ce56f16a51e88872053ff9dd5933b2482c10c3a24501f48200df81742e17568e1b73aa1498e7de96420c41c63a9144e8761c0dd9eb9cff417.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第25集.mp4",
+      "duration": 627,
+      "cover": "小学英语一年级上册口语/第25集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第26集.mp4",
+      "title": "第26集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dc549096c0de3e0ff73eb4a916e91954c5995df2bb05ccdfbf8446095d6c5ea3f83edf9f58bc2aa2b13e3a912d8b5b67cf3ea222f8ee8899c0ae47f4bda6e53d028bddd60c871a5663174d32e44113d5ae59391ed025627a3993804b3224ce630d505d7a400f7e27ae.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第26集.mp4",
+      "duration": 599,
+      "cover": "小学英语一年级上册口语/第26集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第27集.mp4",
+      "title": "第27集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dc5db9c81cde1de2d3d48fced464df22c76e8e85bb1125e52d700a42034263261a742ce3181c4c1cbd705a216ddc0f01f18c50f1e4b54285a2a8c2eed7d64e8e30486f4dd589f235e53b8f33dbcf038587715004db8ac4745473d1f5a42f264315e629cb02172ddc1e.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第27集.mp4",
+      "duration": 588,
+      "cover": "小学英语一年级上册口语/第27集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第28集.mp4",
+      "title": "第28集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dc258d6dffc8c9bb1887af830cf87b90c6f17f5a583da254d3c856f474e225d82ff52260a2109f5b3beba4d5507d94d932d16c730145af0820a625f143b7d7bc9091f941572b391657a747519a322e68afabfac9138ff2dc574538467e8f3178cd70a3f6acad9039dc.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第28集.mp4",
+      "duration": 676,
+      "cover": "小学英语一年级上册口语/第28集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第29集.mp4",
+      "title": "第29集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dc742507aa5986bdaa4e36bfe1841b3ec6cbdd55a629f14ccf4b6a389c2b727cd6fa5586abd34ccf0de4f12cd2b98cb5c09c7c0d789d17a5e71d22087664dd3c5fe517b02f80aa89be43cc874f88f5c04e0095d065fad3a2aac8ecc6ea0d72cd05248bb0e973f72d0c.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第29集.mp4",
+      "duration": 590,
+      "cover": "小学英语一年级上册口语/第29集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第30集.mp4",
+      "title": "第30集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dcd2b1e71a93a20c4a6f29aa76ad78bc8a5fc9748fbd0a50a3e242a8cf75838ad0772a229fcf9005bab88aa257e2ab7c3c90f0e9191ee5e8fc35aa124b80a7059ad0e3e5c9346fa69281fb4e5575a162a8e582770fd495953a1d66d03367997b556e717ae07b99dc15.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第30集.mp4",
+      "duration": 649,
+      "cover": "小学英语一年级上册口语/第30集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第31集.mp4",
+      "title": "第31集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dc302eeb0b7c193c4d8b23a6dcf1588706f2bd3e032d756d833a14e5e3cf153c92ad885bf24027990866d6255d4ada65de5861ca08196f70295960fb505bf32db8f79c63bd4ab0499a6df302732ecb05f5ad329b36ae76ae3dfaafe73c295b1970f199370b312c8acb.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第31集.mp4",
+      "duration": 595,
+      "cover": "小学英语一年级上册口语/第31集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第32集.mp4",
+      "title": "第32集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dc989310cbdbba070db2e790bf157a1c4a60cc7b8f33f65596ebf7cbd08a3aa769623ffd1cb223ee73c242c921c07d7efd3fd6df6a369b10695ebaa9c780d06f5ae762c67fc9148d8fec8830dd0b17aec9c518e740a6b59badbcd3d06573ffb57ed5888fe81b92727a.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第32集.mp4",
+      "duration": 601,
+      "cover": "小学英语一年级上册口语/第32集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第33集.mp4",
+      "title": "第33集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dcf37c8d56ed61fbc20414b5c2bf5bda30f19e6a9bf2449fcd29810e0fa5fa76e955f5b50bbba899384ae140f275e9d25b55d26fb015907a1ab133669c29e1dd7f8bce9927420247540c97da54b2c46ea45706b58173a15d1d9babf521627baae086e672c3d943b943.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第33集.mp4",
+      "duration": 597,
+      "cover": "小学英语一年级上册口语/第33集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第34集.mp4",
+      "title": "第34集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dcc8ee8d35c41fa52523ada04effbbea2b53ab0c857633c59e8c2b095f0aad9894c566e3e6ed8117610e53d3d0020b0b4397523f15493487f55507657aacbebb3a3ee695bc1c8ad250dd1712f3cd98a1898d6226551cda966a59bee2426418052b53a885818adeec9a.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第34集.mp4",
+      "duration": 600,
+      "cover": "小学英语一年级上册口语/第34集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第35集.mp4",
+      "title": "第35集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dcdf16905d2cb72534fac059099dc486e7655a664d8b725691fa20dfc260a4bdde35a28bf32a91d1566c99b2ffe622da93f0f4df36a425b27a539e439aeaaeaec874bc75099c6b974471157b626c51565548bd1af9dbb640860808d7c5ac5bd17248cca2cbea65780d.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第35集.mp4",
+      "duration": 597,
+      "cover": "小学英语一年级上册口语/第35集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第36集.mp4",
+      "title": "第36集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dc75b8639ca42614e3e8a824505bb3ede134da55386a669189e52d6c4648eb3d23fa5219c039705e35f23cd2b821ff70afcb31d5210b95f73f21955fc7402829bb9e46fb50defbdf2b6d6d624a44e466292cb009c9ed1bb73fd96bd27613f3e67853e74c7d4dd4c920.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第36集.mp4",
+      "duration": 609,
+      "cover": "小学英语一年级上册口语/第36集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第37集.mp4",
+      "title": "第37集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dc0826637824425157d365533c3a5198b50c29e292460a69010daed1bd6283261ba709f2625c798333b6401c3cdf3d2bff675e44cb937b3996f9f093a93bb11b8664c5e6a8687ed33177a5e4fb45a1c527f8048683c9c54d3686495df8dddca8d857e3658d469652fc.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第37集.mp4",
+      "duration": 564,
+      "cover": "小学英语一年级上册口语/第37集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第38集.mp4",
+      "title": "第38集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dc8232452a98017965da35a3c8e5591ef09ae5ef5417b0c1d4006c6c0c519a544f86330db6bcdac314bfee9a7f1826f02b1adef1f8d56e228d9127177a941471a26f4bb14efbee5d72fd0f8d5b6c1bbc997132f2922c164a1c1765801127392d63b5184ecb883b61f0.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第38集.mp4",
+      "duration": 589,
+      "cover": "小学英语一年级上册口语/第38集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第39集.mp4",
+      "title": "第39集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dcb51c84d1d983524e892d1f5300ef9b8a04da0a8e4a9821ba458dab9eebf4c74a18573447962089a8fae532cf6b935d82e51b1a22750507eb1f9c7887057b634d076a510455648b0a7c407b5c3af3f3d5769873c04af6535c3118c2c021ab411e4ea75d9347c4db4c.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第39集.mp4",
+      "duration": 591,
+      "cover": "小学英语一年级上册口语/第39集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第40集.mp4",
+      "title": "第40集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dcaffc89475013b6457be76d40b86fc8586c694abb007d2423c26b44370969601e68ddb67275ab82a5dfec8298e1475597979d95535bdfb49aaa7bda36c885087bcb7758e2c2e1d0e45cc57109901fb63dae0fe51d62e7dea74cce24552dddd09255f9b55497319312.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第40集.mp4",
+      "duration": 595,
+      "cover": "小学英语一年级上册口语/第40集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第41集.mp4",
+      "title": "第41集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dcdd2713d4d4a67104b4388f6bbbb69085a282dff4fddbec947469b6382d6e52f9271291e6a25105487d6a23f796c63eaa76dbd4a18bc9c7caf1fe6b1228d50284dddf6db375f428f2e9354dc6323fc5e9f8fb5cdeaf24afb983dfd29c81345f98f360a6af01d46d81.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第41集.mp4",
+      "duration": 586,
+      "cover": "小学英语一年级上册口语/第41集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第42集.mp4",
+      "title": "第42集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dc591102b37ad9989bba2fc5ca69de51f2ad0a1d9009aac78094155ccda9350ac6833d281ca67d59ff79ef9445ab27eda51e7f161545b385850169129d053174a5798ce28d28fa741cf2fb9c67265c4f551593f6ec46c54c2777350f7a9431c302d8006447d47d8d92.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第42集.mp4",
+      "duration": 592,
+      "cover": "小学英语一年级上册口语/第42集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第43集.mp4",
+      "title": "第43集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dc076b029a4fa8f331363937fb599d005a3e730267745d0f1e55ed13ddee7f0be5702a059a6a17d6b0d7e137aea7b3e05526e609295bf365a272c6c3f8bc752f35a57b9927cef23c9fe958c37c21877c42d6efe1d4fef876bcf8939ae495d46aa77bd8e934380858d0.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第43集.mp4",
+      "duration": 573,
+      "cover": "小学英语一年级上册口语/第43集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第44集.mp4",
+      "title": "第44集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dc30c647812e1079d2782c1bc55854cda7bf540c7cf9ec8077bc37c9ae4bbf7f80fe42dbfd5b48c852d7a53476a6b4ec817a61b384ff56557af48954a3e34e3717ebbebe898987cd394ff2897144ce76c35e1bea922d7795936db0749ca5e76b1a7f19c0d7af7c36ae.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第44集.mp4",
+      "duration": 608,
+      "cover": "小学英语一年级上册口语/第44集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第45集.mp4",
+      "title": "第45集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dc181b3025805f93977f01f371aae0329303f2316cc0c19da50267a58794b5651565feb783f27119420b334a6f6e1e772060c28ea88862d0cc46d014a895c2b45bf17b60675e65a8a147c8648768a891bf0a50c4b505e47ba33a7ae3744d26f29cbc9f795d50f166e6.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第45集.mp4",
+      "duration": 596,
+      "cover": "小学英语一年级上册口语/第45集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第46集.mp4",
+      "title": "第46集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dcae1724ad1e278c165ea9de342e9cbd569f2a670d97f42b9e30a47c7984155af4107cd77afebfc4f76f5c1f55bf3900252b2c50fc2d03a594b25317aac0c36fce0397e0cd900ee0cfce7ef4f7106e8782bd424d5f157617d15d63662b9e792153aa09bc6532d52d2c.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第46集.mp4",
+      "duration": 623,
+      "cover": "小学英语一年级上册口语/第46集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第47集.mp4",
+      "title": "第47集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dc10adae1503aa108b448f924e94c3eac33cf5f17d02252fcb4b45329b9a7c25dc65979757a206622f9183448097a68d39984a8439df129b6116469bd9e814a761046e4f0883a107a12b4605a9435da9893c3a9e4e10cbe49ca0b2f65b725065aed906f4821c9492fe.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第47集.mp4",
+      "duration": 603,
+      "cover": "小学英语一年级上册口语/第47集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第48集.mp4",
+      "title": "第48集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dceb2824863ab087b4f2085c1d2cb8f8af65c111ecab678689445636c3be53e1ceca732cf7e9845aeae934bf811dde4c81d3334c9d0c6e18111b4343f38c41c8bd94500ee4c000a23f33578df261319bbf1f13ff83ef97a9259271f75b14896613257be634c32150e4.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第48集.mp4",
+      "duration": 599,
+      "cover": "小学英语一年级上册口语/第48集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第49集.mp4",
+      "title": "第49集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dc0d3d2b61c894da993c7ff44e87671ce95a2e534bb64a67910696d39f5560c5cf991997ac4e8c5b92f9ead4a92e1517f16a2b5a44ebc053cc7410dae3551a9c05fac17870612deec06baf61a29b40a465362b5c270d850453facb7dbdea1d7ba96a02a2d51663dd74.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第49集.mp4",
+      "duration": 544,
+      "cover": "小学英语一年级上册口语/第49集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第50集.mp4",
+      "title": "第50集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dcb3e8ee6a27bf5f38858d27f20cd738f501c6bf658d91121d653145a9fe6f5c0151713db5931ce73f8e4720652d5a54051bddbf9dee76f2bb35bb259c17b2051ba4e7098e0add03c97fd985184b57e22a3961278251e70c4ef0e07934fc5544423a0e891ab778b50d.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第50集.mp4",
+      "duration": 601,
+      "cover": "小学英语一年级上册口语/第50集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第51集.mp4",
+      "title": "第51集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dc7d678f534623f62595572c3773d529b8b3523a58905e7464e4f15336ecc01c33b8cea31654b85b9e9a3f259fe3f3976fee7cb6a293d73b10caa075681bb396eb5a1afa48d7e70934e3db93bbd39c23db2ae9e5b49c5777ae6758ca2f6c29d5a6535e8bbf4d446537.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第51集.mp4",
+      "duration": 586,
+      "cover": "小学英语一年级上册口语/第51集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第52集.mp4",
+      "title": "第52集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dc214b4364f1449b415adbfd76e5a80eb30be18179c9542a7e262f8ccaf6e7a45efdbd95e6d3e70f248813e6e4ae788b5e768dcf365f9698d7bec4a563b64a7749afe6ab967de861895ce47d413eda4c64bc40cb2ba8e304929110d9e63a7be9ee52e9c3d72bac316c.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第52集.mp4",
+      "duration": 490,
+      "cover": "小学英语一年级上册口语/第52集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第53集.mp4",
+      "title": "第53集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dc2754fe4210c19958e4d41850c23e1538dc840443295f0eba4df80208d7d54bb9429891aedc7a292d88e96370534576ec9f22b354ae4177c054db3eee0a711b757d27deba6666380fff4970e7194b62c504dc8f55d75ea2ec11f1affb3508772650b3380b9e4b1949.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第53集.mp4",
+      "duration": 645,
+      "cover": "小学英语一年级上册口语/第53集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第54集.mp4",
+      "title": "第54集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dccd2874f24a2bedb597a2b05a4889d1fa433e495193614b61aec5d36e7bf9b628ca2fc43ebe110a5ec20036457a2f4fa0e05461d8b2e4bd2f6205cd6b353f15f7417f401016330ccbc60a62e8a0e16965c7d004d1d3099f9baaf08ccbf7f9fc19f364706aed1b963c.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第54集.mp4",
+      "duration": 555,
+      "cover": "小学英语一年级上册口语/第54集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第55集.mp4",
+      "title": "第55集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dcd0d56c993c87819aa36988e211c39bb631a01a11a3b3cc059ac71f3973e6207fcc04248352023af2e0678ee9ba6bc84f5085b69cd17eef64dc8fe8c00ae690128f0ad8a4a6fd65e40dff5dc8255925a751338c4d4105a35813bcc874d0c742250fc6cec01ce11bfb.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第55集.mp4",
+      "duration": 616,
+      "cover": "小学英语一年级上册口语/第55集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第56集.mp4",
+      "title": "第56集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dc30c647812e1079d20abf989995fb0c2581796f04d9d425179ee22d4135a61ec3aeec4798352dbc2caad3a4eda22f4627e7da3349e18448729571a16b5bf722a778c0663542a0cc1b64f05bda11dd439c8f26e51d76b709684ad5f40effaec6e6447da13f72372b49.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第56集.mp4",
+      "duration": 611,
+      "cover": "小学英语一年级上册口语/第56集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第57集.mp4",
+      "title": "第57集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dc6fb4f8c78ec00366e66f18c5d73765758cb051d1cf35e55b36261d17086ac9c1ff75eb68c0610bc9458b98c75cad2e09d2d2d1a8694f71ea7eaa14d0c3db8083973332ba6e8625175d4d73550581871778692781ecdaff6a4ad7ea216e193cf7014a92ed199b632f.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第57集.mp4",
+      "duration": 599,
+      "cover": "小学英语一年级上册口语/第57集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第58集.mp4",
+      "title": "第58集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dcb677159fcf87aa0e304515648247e27956dc3042478da3aa929a46bc596e7c8735dc7d49e74b6e93bc11b9ffdf775008fbb1686c3013e9809ebd609d2985b76c44f347230f409dbd6963497e111ef4226b264928ef13b19396d1385c84bda3ac352e7e6299c5e8d0.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第58集.mp4",
+      "duration": 580,
+      "cover": "小学英语一年级上册口语/第58集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第59集.mp4",
+      "title": "第59集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dcad783de0ed244a63ecc3d907e66175fc7cbe420147426d2dec83ee981ef79a1ccc4c2f60f693158c1dfd927bebb7049402b516ce75dcb6766ff48fbc9692e47a829bd8a8d07c3bb2d95df3cd3031ddebaf92db6f8481976e098096d49cf1e1f1330a6e82aef4c961.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第59集.mp4",
+      "duration": 599,
+      "cover": "小学英语一年级上册口语/第59集.cover.jpg"
+    },
+    {
+      "id": "小学英语一年级上册口语/第60集.mp4",
+      "title": "第60集",
+      "kind": "video",
+      "ext": "mp4",
+      "folder": "小学英语一年级上册口语",
+      "src": "https://flv0.bn.netease.com/e18a272acc1e9f384c9a5045346977dc64cf930473a9c171d8ecd20c576d98e299fa32bf5cd52ce2a9940aa8d878cfeb72339ead7d0caac07baa8a49485f660334cc1352995c58f8e10fc188eb2950943ec2ac90bd0a9e8d52bde97aaea0e0f35152ea6919ee5c5a6792cf3132a3af6989298bab610e231d.mp4",
+      "fallbackSrc": "小学英语一年级上册口语/第60集.mp4",
+      "duration": 594,
+      "cover": "小学英语一年级上册口语/第60集.cover.jpg"
     },
     {
       "id": "一上英语课本跟读mp3/20260917_212357.m4a",

@@ -21,8 +21,15 @@
     seekAttempts: 0,
     restored: false,
     catalogOpen: false,
-    lastWrite: 0
+    listView: 'list',
+    lastWrite: 0,
+    autoplayPending: false,
+    switchingSource: false
   };
+  var VIEW_MODE_KEY = 'english-catalog-view-v1';
+  var ENGLISH_CDN = 'https://goodgoodstudy-daydayup.pages.dev/english';
+  var frameCoverCache = {};
+  var frameCoverPending = {};
   var el = {};
 
   function $(id) { return document.getElementById(id); }
@@ -57,7 +64,7 @@
 
   function cache() {
     ['library', 'player', 'loading', 'libraryList', 'librarySearch', 'catalogList', 'catalogSearch',
-      'catalog', 'catalogBtn', 'closeCatalog', 'catCount', 'homeBtn', 'counter', 'stage', 'video',
+      'catalog', 'catalogBtn', 'closeCatalog', 'catCount', 'viewToggle', 'homeBtn', 'counter', 'stage', 'video',
       'audio', 'playBtn', 'prevBtn', 'nextBtn', 'seek', 'curTime', 'durTime', 'modeBtn', 'speedBtn', 'speedMenu',
       'speedWrap', 'maxBtn', 'nowTitle', 'nowFolder', 'nowKind', 'resumeHint', 'mediaError', 'offlineHint', 'mediaLoader', 'resumeCard',
       'resumeTitle', 'resumeTime', 'libSub'].forEach(function (id) {
@@ -68,9 +75,14 @@
     el.audio.setAttribute('preload', 'metadata');
     el.audio.setAttribute('playsinline', '');
     el.audio.setAttribute('webkit-playsinline', '');
+    /* 部分课源 CDN 会校验 Referer；不带 referer 才能拉到媒体。 */
+    el.audio.setAttribute('referrerpolicy', 'no-referrer');
+    el.audio.referrerPolicy = 'no-referrer';
     el.audio.style.display = 'none';
     document.body.appendChild(el.audio);
     el.video.playsInline = true;
+    el.video.setAttribute('referrerpolicy', 'no-referrer');
+    el.video.referrerPolicy = 'no-referrer';
   }
 
   function showLibrary() {
@@ -87,9 +99,159 @@
   function foldKey(kind, folder) {
     return kind + '/' + folder;
   }
+  function normalizeViewMode(mode) {
+    return mode === 'card' ? 'card' : 'list';
+  }
+  function readViewMode() {
+    try {
+      return normalizeViewMode(state.storage.get(VIEW_MODE_KEY));
+    } catch (err) {
+      return 'list';
+    }
+  }
+  function writeViewMode(mode) {
+    state.listView = normalizeViewMode(mode);
+    try { state.storage.set(VIEW_MODE_KEY, state.listView); } catch (err) { /* 忽略存储失败 */ }
+    applyViewMode();
+  }
+  function applyViewMode() {
+    var mode = normalizeViewMode(state.listView);
+    state.listView = mode;
+    if (el.catalog) el.catalog.setAttribute('data-view', mode);
+    if (el.library) el.library.setAttribute('data-view', mode);
+    if (el.libraryList) el.libraryList.setAttribute('data-view', mode);
+    if (el.catalogList) el.catalogList.setAttribute('data-view', mode);
+    if (el.viewToggle) {
+      var buttons = el.viewToggle.querySelectorAll('[data-view]');
+      for (var i = 0; i < buttons.length; i++) {
+        var active = buttons[i].getAttribute('data-view') === mode;
+        buttons[i].classList.toggle('is-active', active);
+        buttons[i].setAttribute('aria-pressed', active ? 'true' : 'false');
+      }
+    }
+  }
+  function itemDurationLabel(item) {
+    var seconds = Number(item && item.duration);
+    if (isFinite(seconds) && seconds > 0) return progressApi.formatClock(seconds);
+    return String(item && item.ext || '').toUpperCase() || 'MEDIA';
+  }
+  function resolveCoverUrl(item) {
+    if (!item) return '';
+    if (frameCoverCache[item.id]) return frameCoverCache[item.id];
+    var cover = String(item.cover || '');
+    if (!cover) return '';
+    if (/^https?:\/\//i.test(cover) || cover.indexOf('blob:') === 0 || cover.indexOf('data:') === 0) {
+      return cover;
+    }
+    return withSC(catalog.resolveSrc({ src: cover }, ''));
+  }
+  /* 无静态封面时，用同页可访问的本地/远端视频抽一帧做封面。 */
+  function frameSourceFor(item) {
+    if (!item || item.kind !== 'video') return '';
+    var id = String(item.id || '');
+    if (id && !/^https?:\/\//i.test(id)) return withSC(catalog.resolveSrc({ src: id }, ''));
+    var src = String(item.src || '');
+    if (!src) return '';
+    if (/^https?:\/\//i.test(src)) return src;
+    return withSC(catalog.resolveSrc(item, ''));
+  }
+  function captureFrameCover(item, img) {
+    if (!item || !img || frameCoverCache[item.id] || frameCoverPending[item.id]) return;
+    var source = frameSourceFor(item);
+    if (!source) return;
+    frameCoverPending[item.id] = true;
+    var video = document.createElement('video');
+    video.muted = true;
+    video.playsInline = true;
+    video.preload = 'auto';
+    video.setAttribute('crossorigin', 'anonymous');
+    var cleaned = false;
+    function cleanup() {
+      if (cleaned) return;
+      cleaned = true;
+      delete frameCoverPending[item.id];
+      try { video.removeAttribute('src'); video.load(); } catch (err) { /* ignore */ }
+    }
+    function fail() {
+      cleanup();
+    }
+    function done() {
+      try {
+        var canvas = document.createElement('canvas');
+        var width = video.videoWidth || 480;
+        var height = video.videoHeight || 640;
+        if (!width || !height) { fail(); return; }
+        canvas.width = Math.min(480, width);
+        canvas.height = Math.round(canvas.width * height / width);
+        var ctx = canvas.getContext('2d');
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        var url = canvas.toDataURL('image/jpeg', 0.72);
+        frameCoverCache[item.id] = url;
+        img.src = url;
+        img.hidden = false;
+        var cover = closest(img, '.cat-card-cover');
+        if (cover) cover.classList.add('has-cover');
+      } catch (err) {
+        fail();
+        return;
+      }
+      cleanup();
+    }
+    video.addEventListener('loadeddata', function () {
+      try {
+        if (video.readyState >= 2) {
+          if (video.currentTime < 0.2) video.currentTime = Math.min(0.8, (video.duration || 1) * 0.05);
+          else done();
+        }
+      } catch (err) { fail(); }
+    }, { once: true });
+    video.addEventListener('seeked', function () { done(); }, { once: true });
+    video.addEventListener('error', fail, { once: true });
+    setTimeout(fail, 8000);
+    video.src = source;
+  }
+  function hydrateCardCovers(container) {
+    if (!container) return;
+    var images = container.querySelectorAll('.cat-card-img[data-frame="1"]');
+    for (var i = 0; i < images.length; i++) {
+      var img = images[i];
+      var id = img.getAttribute('data-id');
+      var item = findById(id);
+      if (!item) continue;
+      if (frameCoverCache[item.id]) {
+        img.src = frameCoverCache[item.id];
+        img.hidden = false;
+        var cover = closest(img, '.cat-card-cover');
+        if (cover) cover.classList.add('has-cover');
+        continue;
+      }
+      captureFrameCover(item, img);
+    }
+  }
+  function renderItemButton(item, useCard) {
+    var current = state.current && state.current.id === item.id ? ' current' : '';
+    if (useCard && item.kind === 'video') {
+      var coverUrl = resolveCoverUrl(item);
+      var coverClass = 'cat-card-cover tone-' + catalog.coverTone(item.id || item.title) + (coverUrl ? ' has-cover' : '');
+      var cover = '<img class="cat-card-img" alt=""' +
+        (coverUrl ? ' src="' + esc(coverUrl) + '"' : ' hidden data-frame="1" data-id="' + esc(item.id) + '"') + '>';
+      return '<button type="button" class="cat-card' + current + '" data-id="' + esc(item.id) + '">' +
+        '<span class="' + coverClass + '">' +
+        cover +
+        '<span class="cat-card-glyph" aria-hidden="true">' + esc(catalog.coverGlyph(item.title)) + '</span>' +
+        '<span class="cat-card-play" aria-hidden="true"></span></span>' +
+        '<span class="cat-card-foot"><span class="t">' + esc(item.title) + '</span>' +
+        '<span class="a">' + esc(itemDurationLabel(item)) + '</span></span></button>';
+    }
+    return '<button type="button" class="cat-item' + current + '" data-id="' + esc(item.id) + '">' +
+      '<span class="badge">' + (item.kind === 'video' ? '视频' : '音频') + '</span>' +
+      '<span class="meta"><span class="t">' + esc(item.title) + '</span>' +
+      '<span class="a">' + esc(itemDurationLabel(item)) + '</span></span></button>';
+  }
   function renderList(container, query) {
     var html = '';
     var searching = !!String(query || '').trim();
+    var useCard = state.listView === 'card';
     state.groups.forEach(function (group) {
       var foldersHtml = '';
       var visible = 0;
@@ -101,17 +263,14 @@
         visible += items.length;
         var key = foldKey(group.kind, folder.name);
         var folded = !searching && !!state.collapsed[key];
+        var gridClass = useCard && group.kind === 'video' ? 'cat-grid is-cards' : 'cat-grid';
         foldersHtml += '<div class="cat-group' + (folded ? ' is-folded' : '') + '">' +
           '<button type="button" class="cat-fold" data-fold="' + esc(key) + '" aria-expanded="' + (folded ? 'false' : 'true') + '">' +
           '<span>' + esc(folder.name) + '</span>' +
           '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>' +
-          '<div class="cat-grid">';
+          '<div class="' + gridClass + '">';
         items.forEach(function (item) {
-          var current = state.current && state.current.id === item.id ? ' current' : '';
-          foldersHtml += '<button type="button" class="cat-item' + current + '" data-id="' + esc(item.id) + '">' +
-            '<span class="badge">' + (item.kind === 'video' ? '视频' : '音频') + '</span>' +
-            '<span class="meta"><span class="t">' + esc(item.title) + '</span>' +
-            '<span class="a">' + esc(String(item.ext || '').toUpperCase()) + '</span></span></button>';
+          foldersHtml += renderItemButton(item, useCard);
         });
         foldersHtml += '</div></div>';
       });
@@ -120,8 +279,10 @@
         ' <em>' + visible + '</em></h3>' + foldersHtml + '</section>';
     });
     container.innerHTML = html || '<div class="cat-empty">没有找到相关内容</div>';
+    if (useCard) hydrateCardCovers(container);
   }
   function renderLists() {
+    applyViewMode();
     var libraryTop = el.libraryList.scrollTop;
     var catalogTop = el.catalogList.scrollTop;
     renderList(el.libraryList, el.librarySearch.value);
@@ -168,9 +329,17 @@
     el.offlineHint.hidden = !text;
     el.offlineHint.textContent = text || '';
   }
+  function primaryRemoteUrl(item) {
+    var sources = catalog.playSources(item, ENGLISH_CDN);
+    for (var i = 0; i < sources.length; i++) {
+      if (/^https?:\/\//i.test(sources[i])) return sources[i];
+    }
+    return sources[0] || '';
+  }
   function retainCurrent() {
     if (!window.OfflineMedia || !state.current) return;
-    var remote = withSC(catalog.resolveSrc(state.current, ''));
+    var remote = withSC(primaryRemoteUrl(state.current));
+    if (!remote) return;
     window.OfflineMedia.retain(remote, {
       id: remote,
       app: 'english',
@@ -371,31 +540,41 @@
     try { other.load(); } catch (err) { /* 清空失败时忽略 */ }
     state.pendingSeek = seekTime > 0.2 ? seekTime : null;
     state.seekAttempts = 0;
+    state.autoplayPending = !!autoplay;
+    state.switchingSource = false;
     el.stage.classList.toggle('is-video', item.kind === 'video');
     el.stage.classList.toggle('is-audio', item.kind === 'audio');
     clearError();
     setMediaLoading(true);
     setPlaying(false);
     media.playbackRate = state.rate;
-    var remote = withSC(catalog.resolveSrc(item, ''));
+    state.playSources = catalog.playSources(item, ENGLISH_CDN).map(withSC);
+    state.playSourceIndex = 0;
+    var remote = state.playSources[0] || '';
     state.loadToken = (state.loadToken || 0) + 1;
     var token = state.loadToken;
-    var known = window.OfflineMedia && window.OfflineMedia.has(remote);
+    var known = remote && window.OfflineMedia && window.OfflineMedia.has(remote);
     var apply = function (src, cached) {
       if (token !== state.loadToken) return;
       showOffline(cached ? '正在使用本机缓存' : '');
       if (media.getAttribute('src') === src) {
-        if (autoplay && media.paused) tryPlay();
+        if (state.autoplayPending && media.paused) tryPlay();
         return;
       }
       media.src = src;
       try { media.load(); } catch (err) { /* 部分浏览器在赋值 src 时已经开始加载 */ }
-      if (autoplay) tryPlay();
+      if (state.autoplayPending) tryPlay();
     };
+    if (!remote) {
+      setMediaLoading(false);
+      state.autoplayPending = false;
+      showError('没有可播放的地址');
+      return;
+    }
     if (!known) {
       media.src = remote;
       try { media.load(); } catch (err) { /* 先用网络地址，保证点击手势里能开始播放 */ }
-      if (autoplay) tryPlay();
+      if (state.autoplayPending) tryPlay();
     }
     if (window.OfflineMedia) {
       window.OfflineMedia.resolve(remote).then(function (src) {
@@ -404,6 +583,23 @@
     } else if (known) {
       apply(remote, false);
     }
+  }
+  function advancePlaySource() {
+    var sources = state.playSources || [];
+    var next = (state.playSourceIndex || 0) + 1;
+    if (!state.current || next >= sources.length) return false;
+    state.playSourceIndex = next;
+    state.switchingSource = true;
+    state.autoplayPending = true;
+    var media = activeMedia();
+    var src = sources[next];
+    clearError();
+    setMediaLoading(true);
+    /* 静默换源，避免一上来就打扰；真正播起来后提示会清掉。 */
+    showOffline('');
+    media.src = src;
+    try { media.load(); } catch (err) { /* ignore */ }
+    return true;
   }
 
   function openItem(item, options) {
@@ -506,12 +702,29 @@
     if (persist) saveNow(true);
   }
   function tryPlay() {
-    var pending = activeMedia().play();
+    var media = activeMedia();
+    if (!media) return;
+    var pending = media.play();
     if (pending && pending.catch) {
-      pending.catch(function () {
+      pending.catch(function (err) {
+        var name = err && err.name;
+        if (name === 'AbortError') return;
+        if (state.switchingSource || state.autoplayPending) return;
         showError('没能开始播放，请再按一次播放');
       });
     }
+  }
+  function maybeResumeAfterReady() {
+    if (!state.autoplayPending) return;
+    var media = activeMedia();
+    if (!media || !media.paused) {
+      if (media && !media.paused) {
+        state.autoplayPending = false;
+        state.switchingSource = false;
+      }
+      return;
+    }
+    tryPlay();
   }
   function togglePlay() {
     if (!state.current) return;
@@ -542,12 +755,42 @@
     el.speedBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
 
+  function ensureCurrentFolderOpen() {
+    if (!state.current) return;
+    var key = foldKey(state.current.kind, state.current.folder);
+    if (state.collapsed[key]) delete state.collapsed[key];
+  }
+  function scrollCatalogToCurrent() {
+    if (!state.current || !el.catalogList) return;
+    var target = el.catalogList.querySelector('.cat-card.current, .cat-item.current');
+    if (!target) {
+      var nodes = el.catalogList.querySelectorAll('[data-id]');
+      var want = String(state.current.id);
+      for (var i = 0; i < nodes.length; i++) {
+        if (nodes[i].getAttribute('data-id') === want) {
+          target = nodes[i];
+          break;
+        }
+      }
+    }
+    if (!target || typeof target.scrollIntoView !== 'function') return;
+    try {
+      target.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'auto' });
+    } catch (err) {
+      target.scrollIntoView(true);
+    }
+  }
   function openCatalog() {
     state.catalogOpen = true;
     el.catalog.classList.add('open');
     el.catalog.setAttribute('aria-hidden', 'false');
     el.catalogSearch.value = '';
+    ensureCurrentFolderOpen();
     renderLists();
+    requestAnimationFrame(function () {
+      scrollCatalogToCurrent();
+      requestAnimationFrame(scrollCatalogToCurrent);
+    });
   }
   function closeCatalog() {
     state.catalogOpen = false;
@@ -575,7 +818,7 @@
         renderLists();
         return;
       }
-      var button = closest(event.target, '.cat-item');
+      var button = closest(event.target, '.cat-item, .cat-card');
       if (!button) return;
       var item = findById(button.getAttribute('data-id'));
       if (item) openItem(item, { autoplay: true, restored: false });
@@ -640,6 +883,14 @@
     el.catalog.addEventListener('click', function (event) {
       if (event.target === el.catalog) closeCatalog();
     });
+    if (el.viewToggle) {
+      el.viewToggle.addEventListener('click', function (event) {
+        var button = closest(event.target, '[data-view]');
+        if (!button) return;
+        writeViewMode(button.getAttribute('data-view'));
+        renderLists();
+      });
+    }
     el.librarySearch.addEventListener('input', renderLists);
     el.catalogSearch.addEventListener('input', renderLists);
     bindList(el.libraryList);
@@ -718,9 +969,14 @@
       applyPendingSeek();
       saveNow(true);
     });
+    onMediaEvent('loadeddata', maybeResumeAfterReady);
+    onMediaEvent('canplay', maybeResumeAfterReady);
     onMediaEvent('play', function () {
       state.restored = false;
+      state.autoplayPending = false;
+      state.switchingSource = false;
       el.resumeHint.hidden = true;
+      clearError();
       setMediaLoading(false);
       setPlaying(true);
       retainCurrent();
@@ -738,6 +994,7 @@
       state.reportZero = false;
     });
     onMediaEvent('error', function () {
+      if (advancePlaySource()) return;
       setMediaLoading(false);
       showError('这个格式当前浏览器播不了，可以换一个课，或换用支持该格式的环境');
     });
@@ -798,6 +1055,8 @@
   }
 
   function boot(data) {
+    state.listView = readViewMode();
+    applyViewMode();
     state.items = data.items || [];
     state.groups = catalog.groupCatalog(state.items);
     var videos = 0;

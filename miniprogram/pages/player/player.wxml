@@ -54,22 +54,39 @@
                 <text>{{folder.name}}</text>
                 <text class="chev">{{folder.folded ? '▸' : '▾'}}</text>
               </view>
-              <view wx:if="{{!folder.folded}}" class="cat-grid">
-                <view
-                  class="cat-item {{currentId === media.id ? 'current' : ''}}"
-                  hover-class="btn-press"
-                  wx:for="{{folder.items}}"
-                  wx:for-item="media"
-                  wx:key="id"
-                  data-id="{{media.id}}"
-                  bindtap="onPick"
-                >
-                  <text class="badge {{media.kind === 'video' ? 'b-video' : 'b-audio'}}">{{media.badgeText}}</text>
-                  <view class="meta">
-                    <text class="t">{{media.title}}</text>
-                    <text class="a">{{media.extUpper}}</text>
+              <view wx:if="{{!folder.folded}}" class="cat-grid {{item.useCards ? 'is-cards' : ''}}">
+                <block wx:for="{{folder.items}}" wx:for-item="media" wx:key="id">
+                  <view
+                    wx:if="{{item.useCards}}"
+                    class="cat-card {{currentId === media.id ? 'current' : ''}}"
+                    hover-class="btn-press"
+                    data-id="{{media.id}}"
+                    bindtap="onPick"
+                  >
+                    <view class="cat-card-cover {{media.coverTone}} {{media.hasCover ? 'has-cover' : ''}}">
+                      <image wx:if="{{media.coverUrl}}" class="cat-card-img" src="{{media.coverUrl}}" mode="aspectFill" />
+                      <text class="cat-card-glyph">{{media.coverGlyph}}</text>
+                      <view class="cat-card-play"></view>
+                    </view>
+                    <view class="cat-card-foot">
+                      <text class="t">{{media.title}}</text>
+                      <text class="a">{{media.durationLabel}}</text>
+                    </view>
                   </view>
-                </view>
+                  <view
+                    wx:else
+                    class="cat-item {{currentId === media.id ? 'current' : ''}}"
+                    hover-class="btn-press"
+                    data-id="{{media.id}}"
+                    bindtap="onPick"
+                  >
+                    <text class="badge {{media.kind === 'video' ? 'b-video' : 'b-audio'}}">{{media.badgeText}}</text>
+                    <view class="meta">
+                      <text class="t">{{media.title}}</text>
+                      <text class="a">{{media.durationLabel}}</text>
+                    </view>
+                  </view>
+                </block>
               </view>
             </view>
           </block>
@@ -247,13 +264,27 @@
 
   <!-- ==================== 3. 侧滑目录抽屉 (Catalog Drawer · 与 H5 一致) ==================== -->
   <view wx:if="{{catalogOpen}}" class="catalog" bindtap="onMaskTap">
-    <view class="catalog-panel" catchtap="noop">
+    <view class="catalog-panel {{catalogPanelClass}}" catchtap="noop">
       <view class="catalog-head">
         <view class="cat-head-title">
           <text class="cat-h3">目录</text>
           <text class="cat-em">{{totalCount}} 个</text>
         </view>
-        <view class="close-btn" bindtap="closeCatalog">✕</view>
+        <view class="catalog-head-actions">
+          <view class="view-toggle">
+            <view
+              class="view-btn {{catalogView === 'list' ? 'is-active' : ''}}"
+              data-view="list"
+              bindtap="onCatalogView"
+            >列表</view>
+            <view
+              class="view-btn {{catalogView === 'card' ? 'is-active' : ''}}"
+              data-view="card"
+              bindtap="onCatalogView"
+            >卡片</view>
+          </view>
+          <view class="close-btn" bindtap="closeCatalog">✕</view>
+        </view>
       </view>
       <view class="catalog-search">
         <text class="search-ico">⌕</text>
@@ -266,7 +297,12 @@
           bindinput="onCatalogSearch"
         />
       </view>
-      <scroll-view scroll-y="true" class="catalog-list">
+      <scroll-view
+        scroll-y="true"
+        class="catalog-list"
+        scroll-with-animation="{{false}}"
+        scroll-into-view="{{catalogScrollInto}}"
+      >
         <block wx:for="{{catalogGroups}}" wx:key="kind">
           <view class="kind-block">
             <view class="kind-h3">
@@ -283,22 +319,41 @@
                   <text>{{folder.name}}</text>
                   <text class="chev">{{folder.folded ? '▸' : '▾'}}</text>
                 </view>
-                <view wx:if="{{!folder.folded}}" class="cat-grid">
-                  <view
-                    class="cat-item {{currentId === media.id ? 'current' : ''}}"
-                    hover-class="btn-press"
-                    wx:for="{{folder.items}}"
-                    wx:for-item="media"
-                    wx:key="id"
-                    data-id="{{media.id}}"
-                    bindtap="onPick"
-                  >
-                    <text class="badge {{media.kind === 'video' ? 'b-video' : 'b-audio'}}">{{media.badgeText}}</text>
-                    <view class="meta">
-                      <text class="t">{{media.title}}</text>
-                      <text class="a">{{media.extUpper}}</text>
+                <view wx:if="{{!folder.folded}}" class="cat-grid {{item.useCards ? 'is-cards' : ''}}">
+                  <block wx:for="{{folder.items}}" wx:for-item="media" wx:key="id">
+                    <view
+                      wx:if="{{item.useCards}}"
+                      id="{{currentId === media.id ? 'catalog-current' : ''}}"
+                      class="cat-card {{currentId === media.id ? 'current' : ''}}"
+                      hover-class="btn-press"
+                      data-id="{{media.id}}"
+                      bindtap="onPick"
+                    >
+                      <view class="cat-card-cover {{media.coverTone}} {{media.hasCover ? 'has-cover' : ''}}">
+                        <image wx:if="{{media.coverUrl}}" class="cat-card-img" src="{{media.coverUrl}}" mode="aspectFill" />
+                        <text class="cat-card-glyph">{{media.coverGlyph}}</text>
+                        <view class="cat-card-play"></view>
+                      </view>
+                      <view class="cat-card-foot">
+                        <text class="t">{{media.title}}</text>
+                        <text class="a">{{media.durationLabel}}</text>
+                      </view>
                     </view>
-                  </view>
+                    <view
+                      wx:else
+                      id="{{currentId === media.id ? 'catalog-current' : ''}}"
+                      class="cat-item {{currentId === media.id ? 'current' : ''}}"
+                      hover-class="btn-press"
+                      data-id="{{media.id}}"
+                      bindtap="onPick"
+                    >
+                      <text class="badge {{media.kind === 'video' ? 'b-video' : 'b-audio'}}">{{media.badgeText}}</text>
+                      <view class="meta">
+                        <text class="t">{{media.title}}</text>
+                        <text class="a">{{media.durationLabel}}</text>
+                      </view>
+                    </view>
+                  </block>
                 </view>
               </view>
             </block>

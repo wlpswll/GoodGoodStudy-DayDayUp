@@ -30,6 +30,9 @@ Page({
     libraryQuery: '',
     catalogQuery: '',
     catalogOpen: false,
+    catalogScrollInto: '',
+    catalogView: 'list',
+    catalogPanelClass: '',
 
     // 继续播放卡片
     hasResume: false,
@@ -88,9 +91,14 @@ Page({
     }
     var storage = platform.createStorage({ wx: typeof wx !== 'undefined' ? wx : null });
     var saved = progress.readProgress(storage);
+    var viewMode = storage.get('english-catalog-view-v1') === 'card' ? 'card' : 'list';
     var self = this;
     this.storage = storage;
     this.saved = saved;
+    this.setData({
+      catalogView: viewMode,
+      catalogPanelClass: viewMode === 'card' ? 'is-wide' : ''
+    });
     this.scrubbing = false;
     this._scrubAt = 0;
     this.seekHoldUntil = 0;
@@ -153,6 +161,7 @@ Page({
         if (self.session && self.session.clearEnded) self.session.clearEnded();
       },
       onError: function () {
+        if (self.advancePlaySource()) return;
         self.failMedia('当前音频加载失败，请检查网络后重试');
       }
     });
@@ -206,6 +215,8 @@ Page({
     var q = String(query || '').trim();
     var searching = Boolean(q);
     var collapsed = this.data.collapsed || {};
+    var mediaBaseUrl = this.data.mediaBaseUrl || '';
+    var catalogView = this.data.catalogView;
     var out = [];
 
     (this.rawGroups || []).forEach(function (group) {
@@ -224,9 +235,25 @@ Page({
           foldKey: key,
           folded: folded,
           items: matched.map(function (it) {
+            var seconds = Number(it.duration);
+            var durationLabel = isFinite(seconds) && seconds > 0
+              ? progress.formatClock(seconds)
+              : String(it.ext || '').toUpperCase();
+            var cover = String(it.cover || '');
+            var coverUrl = '';
+            if (cover) {
+              coverUrl = /^https?:\/\//i.test(cover)
+                ? cover
+                : catalog.resolveSrc({ src: cover }, mediaBaseUrl);
+            }
             return Object.assign({}, it, {
               extUpper: String(it.ext || '').toUpperCase(),
-              badgeText: it.kind === 'video' ? '视频' : '音频'
+              badgeText: it.kind === 'video' ? '视频' : '音频',
+              durationLabel: durationLabel,
+              coverTone: 'tone-' + catalog.coverTone(it.id || it.title),
+              coverGlyph: catalog.coverGlyph(it.title),
+              coverUrl: coverUrl,
+              hasCover: Boolean(coverUrl)
             });
           })
         });
@@ -236,7 +263,8 @@ Page({
           kind: group.kind,
           label: group.label,
           count: visible,
-          folders: folders
+          folders: folders,
+          useCards: catalogView === 'card' && group.kind === 'video'
         });
       }
     });
@@ -295,13 +323,21 @@ Page({
     this.pendingVideoSeek = item.kind === 'video' ? safeSeek : 0;
     this._pendingVideoSrc = '';
     var isVideo = item.kind === 'video';
-    var remoteSrc = catalog.resolveSrc(item, this.data.mediaBaseUrl);
+    /* 远端清单地址优先，失败再降级 Cloudflare；过滤出绝对 URL 供小程序使用。 */
+    var sources = catalog.absolutePlaySources
+      ? catalog.absolutePlaySources(item, this.data.mediaBaseUrl)
+      : [catalog.resolveSrc(item, this.data.mediaBaseUrl)].filter(Boolean);
+    this._playSources = sources;
+    this._playSourceIndex = 0;
+    var remoteSrc = sources[0] || '';
     var localSrc = '';
     if (this.offline && this.data.mediaStatus !== 'error') {
       try { localSrc = this.offline.lookup(item.id) || ''; } catch (err) { localSrc = ''; }
     }
     this._remoteSrc = remoteSrc;
-    var playItem = localSrc ? Object.assign({}, item, { offlineSrc: localSrc }) : item;
+    var playItem = localSrc
+      ? Object.assign({}, item, { offlineSrc: localSrc })
+      : Object.assign({}, item, { src: remoteSrc });
     this.session.load(playItem);
 
     var resolvedSrc = localSrc || this._pendingVideoSrc || remoteSrc;
@@ -388,6 +424,37 @@ Page({
     }
   },
 
+  advancePlaySource: function () {
+    var sources = this._playSources || [];
+    var next = (this._playSourceIndex || 0) + 1;
+    if (next >= sources.length || !this.currentItem) return false;
+    this._playSourceIndex = next;
+    var src = sources[next];
+    this._remoteSrc = src;
+    var self = this;
+    var keepTime = Number(this.data.currentTime) || 0;
+    this.pendingVideoSeek = this.currentItem.kind === 'video' && keepTime > 0.2 ? keepTime : 0;
+    this._resumeAutoplay = true;
+    this.setData({
+      videoSrc: this.currentItem.kind === 'video' ? src : '',
+      mediaStatus: 'loading',
+      mediaError: '',
+      offlineNote: '',
+      playing: true
+    }, function () {
+      if (self.currentItem.kind === 'video') {
+        self.finishVideoOpen(true);
+        self.armLoadWatch(true);
+      } else if (self.session) {
+        self.session.load(Object.assign({}, self.currentItem, { src: src }));
+        if (keepTime > 0.2) self.session.seek(keepTime);
+        self.session.play();
+        self.armLoadWatch(false);
+      }
+    });
+    return true;
+  },
+
   armLoadWatch: function (isVideo) {
     var self = this;
     this.clearLoadWatch();
@@ -395,6 +462,7 @@ Page({
     this._loadTimer = setTimeout(function () {
       self._loadTimer = null;
       if (self.data.mediaStatus !== 'loading') return;
+      if (self.advancePlaySource()) return;
       self.failMedia(isVideo ? '视频加载失败，请检查网络后重试' : '音频加载失败，请检查网络后重试');
     }, 60000);
   },
@@ -457,16 +525,51 @@ Page({
   },
 
   openCatalog: function () {
-    this.setData({ catalogOpen: true, catalogQuery: '', speedMenuOpen: false });
-    this.refreshLists();
+    var patch = {
+      catalogOpen: true,
+      catalogQuery: '',
+      speedMenuOpen: false,
+      catalogScrollInto: ''
+    };
+    if (this.currentItem) {
+      var key = this.currentItem.kind + '/' + this.currentItem.folder;
+      var collapsed = Object.assign({}, this.data.collapsed || {});
+      if (collapsed[key]) {
+        delete collapsed[key];
+        patch.collapsed = collapsed;
+      }
+    }
+    var self = this;
+    this.setData(patch, function () {
+      self.refreshLists();
+      var run = function () {
+        if (!self.currentItem) return;
+        self.setData({ catalogScrollInto: 'catalog-current' });
+      };
+      if (typeof wx !== 'undefined' && typeof wx.nextTick === 'function') wx.nextTick(run);
+      else setTimeout(run, 32);
+    });
   },
 
   closeCatalog: function () {
-    this.setData({ catalogOpen: false });
+    this.setData({ catalogOpen: false, catalogScrollInto: '' });
   },
 
   onMaskTap: function () {
     this.closeCatalog();
+  },
+
+  onCatalogView: function (event) {
+    var mode = event.currentTarget && event.currentTarget.dataset
+      ? event.currentTarget.dataset.view
+      : 'list';
+    mode = mode === 'card' ? 'card' : 'list';
+    try { this.storage.set('english-catalog-view-v1', mode); } catch (err) { /* ignore */ }
+    this.setData({
+      catalogView: mode,
+      catalogPanelClass: mode === 'card' ? 'is-wide' : ''
+    });
+    this.refreshLists();
   },
 
   noop: function () {},
@@ -861,6 +964,7 @@ Page({
   },
 
   onVideoError: function (event) {
+    if (this.advancePlaySource()) return;
     var raw = String((event && event.detail && event.detail.errMsg) || '');
     var tip = '视频加载失败，请检查网络后重试';
     if (/domain|合法域名/i.test(raw)) {

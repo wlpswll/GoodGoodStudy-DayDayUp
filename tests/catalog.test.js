@@ -50,6 +50,49 @@ test('地址按路径分段编码，保留目录斜杠', function () {
   );
 });
 
+test('绝对 https 地址原样返回，不被分段编码', function () {
+  const remote = 'https://flv0.bn.netease.com/example/episode01.mp4';
+  assert.equal(catalog.resolveSrc({ src: remote }, 'https://cdn.example/english'), remote);
+  assert.equal(catalog.resolveSrc({ src: remote }, ''), remote);
+});
+
+test('播放源优先清单远端，再同页相对，再 Cloudflare', function () {
+  const remote = 'https://flv0.bn.netease.com/example/episode01.mp4';
+  const rel = '小学英语一年级上册口语/第01集.mp4';
+  const item = {
+    id: rel,
+    src: remote,
+    fallbackSrc: rel
+  };
+  const encoded =
+    encodeURIComponent('小学英语一年级上册口语') + '/' +
+    encodeURIComponent('第01集.mp4');
+  const sources = catalog.playSources(item, 'https://cdn.example/english');
+  assert.deepEqual(sources, [
+    remote,
+    encoded,
+    'https://cdn.example/english/' + encoded
+  ]);
+  assert.deepEqual(catalog.absolutePlaySources(item, 'https://cdn.example/english'), [
+    remote,
+    'https://cdn.example/english/' + encoded
+  ]);
+});
+
+test('一年级上册口语分组能单独列出且排在视频分类最后', function () {
+  const groups = catalog.groupCatalog([
+    { id: '一上英语课本跟读视频/U1跟读.mp4', title: 'U1跟读', kind: 'video', folder: '一上英语课本跟读视频' },
+    { id: '小学英语一年级上册口语/第02集.mp4', title: '第02集', kind: 'video', folder: '小学英语一年级上册口语' },
+    { id: '小学英语一年级上册口语/第01集.mp4', title: '第01集', kind: 'video', folder: '小学英语一年级上册口语' },
+    { id: '一上英语课本跟读mp3/P8 Extend.mp4', title: 'P8 Extend', kind: 'video', folder: '一上英语课本跟读mp3' }
+  ]);
+  const folders = groups[0].folders.map(function (folder) { return folder.name; });
+  assert.deepEqual(folders[folders.length - 1], '小学英语一年级上册口语');
+  assert.ok(folders.indexOf('一上英语课本跟读视频') >= 0);
+  const netease = groups[0].folders[folders.length - 1];
+  assert.deepEqual(netease.items.map(function (item) { return item.title; }), ['第01集', '第02集']);
+});
+
 test('地址可以打开指定的一课，课名唯一时也能对上', function () {
   const items = [
     { id: '一上英语课本跟读视频/U1跟读.mp4', title: 'U1跟读', kind: 'video' },
