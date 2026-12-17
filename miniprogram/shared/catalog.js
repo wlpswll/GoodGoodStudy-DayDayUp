@@ -41,6 +41,22 @@
     return 0;
   }
 
+  /* 指定分组沉底；未列出的按自然序排在前面。 */
+  var FOLDER_ORDER_LAST = {
+    '小学英语一年级上册口语': 1
+  };
+
+  function folderRank(name) {
+    var key = String(name || '');
+    return FOLDER_ORDER_LAST[key] || 0;
+  }
+
+  function compareFolderName(a, b) {
+    var rank = folderRank(a) - folderRank(b);
+    if (rank) return rank;
+    return naturalCompare(a, b);
+  }
+
   function groupCatalog(items) {
     var kinds = [
       { kind: 'video', label: '视频' },
@@ -50,7 +66,7 @@
       var list = (items || []).filter(function (item) {
         return item && item.kind === meta.kind;
       }).slice().sort(function (a, b) {
-        var folder = naturalCompare(a.folder, b.folder);
+        var folder = compareFolderName(a.folder, b.folder);
         if (folder) return folder;
         return naturalCompare(a.title, b.title);
       });
@@ -63,6 +79,9 @@
           folders.push(seen[name]);
         }
         seen[name].items.push(item);
+      });
+      folders.sort(function (a, b) {
+        return compareFolderName(a.name, b.name);
       });
       return { kind: meta.kind, label: meta.label, count: list.length, folders: folders };
     }).filter(function (group) { return group.count > 0; });
@@ -122,8 +141,14 @@
     return titleHits.length === 1 ? titleHits[0] : null;
   }
 
+  function isHttpUrl(value) {
+    return /^https?:\/\//i.test(String(value || ''));
+  }
+
   function resolveSrc(item, baseUrl) {
     var src = String(item && item.src || '');
+    /* 清单里已是完整 http(s) 地址时直接用，避免把 :// 再分段编码。 */
+    if (isHttpUrl(src)) return src;
     var encoded = src.split('/').filter(function (part) { return part.length; }).map(function (part) {
       return encodeURIComponent(part);
     }).join('/');
@@ -131,18 +156,84 @@
     return String(baseUrl).replace(/\/$/, '') + '/' + encoded;
   }
 
+  function relativeFallback(item) {
+    var fallback = String(item && item.fallbackSrc || '');
+    if (fallback && !isHttpUrl(fallback)) return fallback;
+    var id = String(item && item.id || '');
+    if (id && !isHttpUrl(id)) return id;
+    var src = String(item && item.src || '');
+    if (src && !isHttpUrl(src)) return src;
+    return '';
+  }
+
+  /* 播放地址优先级：清单远端 https → 同页相对路径 → Cloudflare。
+   * 同页相对便于本地 H5；绝对源过滤见 absolutePlaySources（小程序只用 https）。 */
+  function playSources(item, cdnBaseUrl) {
+    var out = [];
+    function add(url) {
+      url = String(url || '');
+      if (!url) return;
+      if (out.indexOf(url) >= 0) return;
+      out.push(url);
+    }
+    var src = String(item && item.src || '');
+    var rel = relativeFallback(item);
+    var cdn = String(cdnBaseUrl || '').replace(/\/$/, '');
+    if (isHttpUrl(src)) {
+      add(src);
+      if (rel) add(resolveSrc({ src: rel }, ''));
+      if (rel && cdn) add(resolveSrc({ src: rel }, cdn));
+      return out;
+    }
+    var path = src || rel;
+    if (!path) return out;
+    add(resolveSrc({ src: path }, ''));
+    if (cdn) add(resolveSrc({ src: path }, cdn));
+    return out;
+  }
+
+  function absolutePlaySources(item, cdnBaseUrl) {
+    return playSources(item, cdnBaseUrl).filter(isHttpUrl);
+  }
+
+  function coverTone(text) {
+    var raw = String(text || '');
+    var sum = 0;
+    for (var i = 0; i < raw.length; i++) sum = (sum + raw.charCodeAt(i) * (i + 1)) % 6;
+    return sum;
+  }
+
+  function coverGlyph(title) {
+    var text = String(title || '').trim();
+    var match = text.match(/(\d+)/);
+    if (match) {
+      var n = parseInt(match[1], 10);
+      if (isFinite(n)) return (n < 10 ? '0' : '') + n;
+    }
+    return text.slice(0, 2) || '课';
+  }
+
   return {
     AUDIO_EXTS: AUDIO_EXTS,
     VIDEO_EXTS: VIDEO_EXTS,
+    FOLDER_ORDER_LAST: FOLDER_ORDER_LAST,
     extOf: extOf,
     kindFromName: kindFromName,
     naturalCompare: naturalCompare,
+    folderRank: folderRank,
+    compareFolderName: compareFolderName,
     groupCatalog: groupCatalog,
     flattenKind: flattenKind,
     matchesQuery: matchesQuery,
     lessonHash: lessonHash,
     parseLessonHash: parseLessonHash,
     findLesson: findLesson,
-    resolveSrc: resolveSrc
+    isHttpUrl: isHttpUrl,
+    resolveSrc: resolveSrc,
+    relativeFallback: relativeFallback,
+    playSources: playSources,
+    absolutePlaySources: absolutePlaySources,
+    coverTone: coverTone,
+    coverGlyph: coverGlyph
   };
 });
